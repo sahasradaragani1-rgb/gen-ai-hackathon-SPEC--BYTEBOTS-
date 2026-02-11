@@ -9,7 +9,7 @@ const path = require('path');
 require('dotenv').config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 
 // Middleware
 app.use(cors());
@@ -49,7 +49,7 @@ async function callGroqAPI(prompt, systemPrompt = "You are a professional brand 
         const response = await axios.post(
             'https://api.groq.com/openai/v1/chat/completions',
             {
-                model: 'mixtral-8x7b-32768', // Fast and powerful model
+                model: 'llama-3.3-70b-versatile', // Fast and powerful model
                 messages: [
                     { role: 'system', content: systemPrompt },
                     { role: 'user', content: prompt }
