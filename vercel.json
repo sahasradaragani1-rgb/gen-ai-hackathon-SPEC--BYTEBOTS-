@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "name": "brandcraft",
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "brandcraft.html",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "server.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "brandcraft.html"
+    }
+  ],
+  "env": {
+    "GROQ_API_KEY": "@groq-api-key"
+  },
+  "build": {
+    "env": {
+      "GROQ_API_KEY": "@groq-api-key"
+    }
+  },
+  "functions": {
+    "server.js": {
+      "memory": 1024,
+      "maxDuration": 30
+    }
+  },
+  "regions": ["iad1"]
+}
